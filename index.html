@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitNova — Explore GitHub Profiles</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Background blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <div class="wrapper">
+      <!-- Theme Toggle -->
+      <div class="theme-toggle-wrap">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle light/dark mode">
+          <span class="toggle-track">
+            <span class="toggle-thumb">
+              <i class="fa-solid fa-moon toggle-icon dark-icon"></i>
+              <i class="fa-solid fa-sun toggle-icon light-icon"></i>
+            </span>
+          </span>
+          <span class="toggle-label" id="themeLabel">Light Mode</span>
+        </button>
+      </div>
+
+      <!-- Header -->
+      <header class="header">
+        <div class="logo">
+          <i class="fa-brands fa-github logo-icon"></i>
+          <span class="logo-text">Git<span class="accent">Nova</span></span>
+        </div>
+        <p class="tagline">Discover GitHub profiles at the speed of thought</p>
+      </header>
+
+      <!-- Search Section -->
+      <section class="search-section">
+        <div class="search-card">
+          <h2 class="search-title">Search a GitHub User</h2>
+          <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Enter GitHub username…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="searchBtn" class="search-btn">
+              <span class="btn-text">Search</span>
+              <i class="fa-solid fa-arrow-right btn-arrow"></i>
+            </button>
+          </div>
+          <div class="quick-searches">
+            <span class="qs-label">Try:</span>
+            <button class="qs-chip" data-user="torvalds">torvalds</button>
+            <button class="qs-chip" data-user="gaearon">gaearon</button>
+            <button class="qs-chip" data-user="sindresorhus">sindresorhus</button>
+            <button class="qs-chip" data-user="addyosmani">addyosmani</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Loading State -->
+      <div id="loadingState" class="loading-state hidden">
+        <div class="spinner-ring"></div>
+        <p class="loading-text">Fetching profile<span class="dots"></span></p>
+      </div>
+
+      <!-- Error State -->
+      <div id="errorState" class="error-state hidden">
+        <div class="error-icon-wrap">
+          <i class="fa-solid fa-circle-exclamation"></i>
+        </div>
+        <h3 id="errorTitle" class="error-title">User Not Found</h3>
+        <p id="errorMsg" class="error-msg">We couldn't find that GitHub username. Please try again.</p>
+        <button class="retry-btn" id="retryBtn">
+          <i class="fa-solid fa-rotate-right"></i> Try Again
+        </button>
+      </div>
+
+      <!-- Profile Card -->
+      <section id="profileSection" class="profile-section hidden">
+        <div class="profile-card">
+          <!-- Glow ring around avatar -->
+          <div class="avatar-wrap">
+            <img id="avatar" src="" alt="Avatar" class="avatar" />
+            <div class="avatar-ring"></div>
+          </div>
+
+          <div class="profile-info">
+            <h2 id="fullName" class="full-name"></h2>
+            <a id="loginLink" href="#" target="_blank" class="login-handle">
+              <i class="fa-brands fa-github"></i>
+              <span id="loginName"></span>
+            </a>
+            <p id="bio" class="bio"></p>
+
+            <!-- Location / Company / Blog -->
+            <div id="metaRow" class="meta-row"></div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+              <div class="stat-card">
+                <i class="fa-solid fa-code-branch stat-icon"></i>
+                <span id="repos" class="stat-value">0</span>
+                <span class="stat-label">Repositories</span>
+              </div>
+              <div class="stat-card">
+                <i class="fa-solid fa-users stat-icon"></i>
+                <span id="followers" class="stat-value">0</span>
+                <span class="stat-label">Followers</span>
+              </div>
+              <div class="stat-card">
+                <i class="fa-solid fa-user-plus stat-icon"></i>
+                <span id="following" class="stat-value">0</span>
+                <span class="stat-label">Following</span>
+              </div>
+              <div class="stat-card">
+                <i class="fa-solid fa-star stat-icon"></i>
+                <span id="gists" class="stat-value">0</span>
+                <span class="stat-label">Gists</span>
+              </div>
+            </div>
+
+            <!-- Joined date -->
+            <p id="joinedDate" class="joined-date"></p>
+
+            <!-- CTA -->
+            <a id="profileLink" href="#" target="_blank" class="profile-cta">
+              <i class="fa-brands fa-github"></i> View Full Profile
+            </a>
+          </div>
+        </div>
+
+        <!-- Repos Section -->
+        <div id="reposSection" class="repos-section">
+          <h3 class="repos-heading">
+            <i class="fa-solid fa-book-bookmark"></i> Top Repositories
+          </h3>
+          <div id="reposList" class="repos-grid"></div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>Built with <i class="fa-solid fa-heart heart"></i> using GitHub REST API &nbsp;|&nbsp; GitNova &copy; 2026</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
